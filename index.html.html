@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>사내 캠페인 행사 안내</title>
+    <meta name="description" content="사내 임직원을 위한 캠페인 행사 안내 — 일시와 장소, 프로그램 순서, 신청 안내, 문의처" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #edf3f9;
+        --surface: #ffffff;
+        --surface-2: #e3edf7;
+        --ink: #16304d;
+        --ink-2: #48617c;
+        --line: #c9d9ea;
+        --navy: #173a5e;
+        --blue: #2e6da8;
+        --blue-soft: #dbe9f5;
+        --accent: #4a90c4;
+        --badge-bg: #e8f0f8;
+        --badge-ink: #2e5f8a;
+        --shadow: 0 10px 30px rgba(23, 58, 94, 0.10);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c1826;
+          --surface: #132638;
+          --surface-2: #1a324a;
+          --ink: #e6eff8;
+          --ink-2: #a8bfd4;
+          --line: #2a4763;
+          --navy: #0f2c47;
+          --blue: #7db3dd;
+          --blue-soft: #1d3c58;
+          --accent: #8fc0e6;
+          --badge-bg: #1d3c58;
+          --badge-ink: #bcd7ef;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; animation: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+          "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, a { -webkit-tap-highlight-color: transparent; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 64px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(150deg, #1d4a75 0%, #173a5e 55%, #122e4a 100%);
+        color: #eef5fc;
+        border-radius: 0 0 28px 28px;
+        margin: 0 -20px;
+        padding: 52px 28px 44px;
+      }
+      .hero svg.pattern {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        opacity: 0.5; pointer-events: none;
+      }
+      .hero-inner { position: relative; max-width: 760px; }
+      .hero .audience {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        padding: 6px 14px; border-radius: 999px;
+      }
+      .hero h1 {
+        margin: 20px 0 14px;
+        font-size: clamp(2rem, 6.5vw, 3.1rem);
+        line-height: 1.22; font-weight: 800; letter-spacing: -0.02em;
+        word-break: keep-all;
+      }
+      .hero p.lead {
+        margin: 0; font-size: clamp(1rem, 2.8vw, 1.13rem);
+        color: #c9ddef; max-width: 34em; word-break: keep-all;
+      }
+      .hero .status {
+        margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px;
+      }
+      .hero .status span {
+        font-size: 0.9rem; font-weight: 600;
+        background: rgba(255, 255, 255, 0.10);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 12px; padding: 9px 14px;
+      }
+      .hero .status b { color: #9fc8ec; font-weight: 700; margin-right: 6px; }
+
+      /* ---------- Section nav ---------- */
+      nav.toc {
+        position: sticky; top: 0; z-index: 10;
+        margin: 18px -20px 0; padding: 10px 20px;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      nav.toc ul {
+        list-style: none; margin: 0; padding: 0;
+        display: flex; flex-wrap: wrap; gap: 8px;
+      }
+      nav.toc a {
+        display: inline-flex; align-items: center; min-height: 40px;
+        padding: 8px 16px; border-radius: 999px;
+        background: var(--surface); color: var(--ink-2);
+        border: 1px solid var(--line);
+        font-size: 0.93rem; font-weight: 600; text-decoration: none;
+        transition: background 0.15s, color 0.15s, border-color 0.15s;
+      }
+      nav.toc a:hover, nav.toc a:focus-visible { color: var(--blue); border-color: var(--accent); }
+      nav.toc a.active { background: var(--navy); color: #eef5fc; border-color: var(--navy); }
+      @media (prefers-color-scheme: dark) {
+        nav.toc a.active { background: var(--blue-soft); color: var(--ink); border-color: var(--accent); }
+      }
+
+      /* ---------- Sections ---------- */
+      section { margin-top: 40px; scroll-margin-top: 78px; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+      .sec-head .no {
+        font-size: 0.95rem; font-weight: 800; color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+      .sec-head h2 {
+        margin: 0; font-size: clamp(1.35rem, 4vw, 1.6rem);
+        font-weight: 800; letter-spacing: -0.015em;
+      }
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: 26px;
+      }
+      .card p { margin: 0 0 12px; word-break: keep-all; }
+      .card p:last-child { margin-bottom: 0; }
+      .muted { color: var(--ink-2); }
+      .badge {
+        display: inline-block; font-size: 0.82rem; font-weight: 700;
+        background: var(--badge-bg); color: var(--badge-ink);
+        padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+      }
+
+      /* 일시와 장소 */
+      .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .info-item {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: 22px;
+      }
+      .info-item .label {
+        display: flex; align-items: center; gap: 9px;
+        font-size: 0.92rem; font-weight: 700; color: var(--blue);
+        margin-bottom: 10px;
+      }
+      .info-item .label svg { flex: none; }
+      .info-item .value { font-size: 1.12rem; font-weight: 700; margin: 0 0 6px; word-break: keep-all; }
+      .info-item .note { font-size: 0.92rem; color: var(--ink-2); margin: 0; word-break: keep-all; }
+
+      /* 프로그램 순서 */
+      ol.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+      ol.timeline::before {
+        content: ""; position: absolute; left: 17px; top: 14px; bottom: 14px;
+        width: 2px; background: var(--line); border-radius: 2px;
+      }
+      ol.timeline li {
+        position: relative; padding: 0 0 22px 56px;
+      }
+      ol.timeline li:last-child { padding-bottom: 2px; }
+      ol.timeline .dot {
+        position: absolute; left: 6px; top: 2px;
+        width: 24px; height: 24px; border-radius: 50%;
+        background: var(--surface); border: 2px solid var(--accent);
+        color: var(--blue); font-size: 0.78rem; font-weight: 800;
+        display: flex; align-items: center; justify-content: center;
+        font-variant-numeric: tabular-nums;
+      }
+      ol.timeline h3 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 700; word-break: keep-all; }
+      ol.timeline p { margin: 0; color: var(--ink-2); font-size: 0.95rem; word-break: keep-all; }
+
+      /* 신청 안내 / 문의처 */
+      dl.rows { margin: 0; }
+      dl.rows > div {
+        display: grid; grid-template-columns: 128px 1fr; gap: 8px 20px;
+        padding: 15px 0; border-bottom: 1px solid var(--line);
+      }
+      dl.rows > div:first-child { padding-top: 2px; }
+      dl.rows > div:last-child { border-bottom: 0; padding-bottom: 2px; }
+      dl.rows dt { font-weight: 700; color: var(--blue); }
+      dl.rows dd { margin: 0; word-break: keep-all; }
+      dl.rows dd .sub { display: block; color: var(--ink-2); font-size: 0.92rem; margin-top: 3px; }
+
+      .notice {
+        margin-top: 16px; background: var(--surface-2);
+        border-radius: 14px; padding: 18px 20px;
+        font-size: 0.95rem; word-break: keep-all;
+      }
+      .notice strong { color: var(--blue); }
+
+      footer {
+        margin-top: 52px; padding-top: 22px; border-top: 1px solid var(--line);
+        color: var(--ink-2); font-size: 0.9rem; text-align: center; word-break: keep-all;
+      }
+
+      @media (max-width: 560px) {
+        .wrap { padding: 0 16px 52px; }
+        .hero { margin: 0 -16px; padding: 42px 22px 36px; border-radius: 0 0 22px 22px; }
+        nav.toc { margin: 14px -16px 0; padding: 10px 12px; }
+        nav.toc ul { flex-wrap: nowrap; gap: 6px; }
+        nav.toc a { padding: 8px 10px; font-size: 0.86rem; white-space: nowrap; }
+        .info-grid { grid-template-columns: 1fr; }
+        .card { padding: 22px 20px; }
+        dl.rows > div { grid-template-columns: 1fr; gap: 4px; }
+        section { margin-top: 34px; }
+      }
+      @media print {
+        nav.toc { display: none; }
+        body { background: #fff; }
+        .card, .info-item { box-shadow: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <!-- 행사 제목 -->
+      <header class="hero">
+        <svg class="pattern" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 800 400">
+          <g fill="none" stroke="#7db3dd" stroke-width="1.2">
+            <circle cx="700" cy="-40" r="150" opacity="0.35" />
+            <circle cx="700" cy="-40" r="230" opacity="0.22" />
+            <circle cx="700" cy="-40" r="310" opacity="0.14" />
+            <circle cx="60" cy="430" r="120" opacity="0.25" />
+            <circle cx="60" cy="430" r="190" opacity="0.15" />
+          </g>
+          <g fill="#9fc8ec">
+            <circle cx="612" cy="92" r="4" opacity="0.8" />
+            <circle cx="668" cy="170" r="3" opacity="0.6" />
+            <circle cx="540" cy="150" r="2.5" opacity="0.5" />
+            <circle cx="120" cy="70" r="3" opacity="0.45" />
+          </g>
+        </svg>
+        <div class="hero-inner">
+          <span class="audience">사내 임직원 대상</span>
+          <h1>사내 캠페인<br />행사 안내</h1>
+          <p class="lead">
+            임직원 여러분과 함께하는 캠페인 행사를 준비하고 있습니다.
+            일시와 장소, 프로그램 순서, 신청 방법과 문의처를 이 페이지에서
+            확인하실 수 있습니다.
+          </p>
+          <div class="status" aria-label="행사 확정 현황">
+            <span><b>일시</b>확정 후 안내 예정</span>
+            <span><b>장소</b>확정 후 안내 예정</span>
+            <span><b>신청</b>안내 예정</span>
+          </div>
+        </div>
+      </header>
+
+      <nav class="toc" aria-label="페이지 목차">
+        <ul>
+          <li><a href="#when-where">일시와 장소</a></li>
+          <li><a href="#program">프로그램 순서</a></li>
+          <li><a href="#apply">신청 안내</a></li>
+          <li><a href="#contact">문의처</a></li>
+        </ul>
+      </nav>
+
+      <!-- 일시와 장소 -->
+      <section id="when-where" aria-labelledby="h-when-where">
+        <div class="sec-head"><span class="no">01</span><h2 id="h-when-where">일시와 장소</h2></div>
+        <div class="info-grid">
+          <div class="info-item">
+            <p class="label">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+              일시
+            </p>
+            <p class="value">확정 후 안내 예정</p>
+            <p class="note">행사 날짜와 시작·종료 시각이 확정되면 이 페이지와 사내 공지를 통해 알려드립니다.</p>
+          </div>
+          <div class="info-item">
+            <p class="label">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg>
+              장소
+            </p>
+            <p class="value">확정 후 안내 예정</p>
+            <p class="note">행사 장소와 찾아오시는 방법이 확정되면 이 페이지와 사내 공지를 통해 알려드립니다.</p>
+          </div>
+          <div class="info-item">
+            <p class="label">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16.5 5.2a3.5 3.5 0 0 1 0 5.9M18.6 15.3c1.6.7 2.6 2.2 3 4.7"/></svg>
+              대상
+            </p>
+            <p class="value">사내 임직원</p>
+            <p class="note">캠페인에 관심 있는 임직원 누구나 참여하실 수 있도록 준비하고 있습니다.</p>
+          </div>
+          <div class="info-item">
+            <p class="label">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+              진행 방식
+            </p>
+            <p class="value">확정 후 안내 예정</p>
+            <p class="note">대면·온라인 등 진행 방식이 확정되면 신청 안내와 함께 알려드립니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 프로그램 순서 -->
+      <section id="program" aria-labelledby="h-program">
+        <div class="sec-head"><span class="no">02</span><h2 id="h-program">프로그램 순서</h2></div>
+        <div class="card">
+          <p>
+            <span class="badge">세부 일정 확정 후 안내 예정</span>
+          </p>
+          <p class="muted">
+            아래는 행사의 기본 흐름입니다. 각 순서의 정확한 시각과 진행자는
+            확정되는 대로 이 페이지에 반영하겠습니다.
+          </p>
+          <ol class="timeline" style="margin-top: 22px;">
+            <li>
+              <span class="dot" aria-hidden="true">1</span>
+              <h3>개회 및 행사 소개</h3>
+              <p>행사의 취지와 오늘의 진행 순서를 소개합니다.</p>
+            </li>
+            <li>
+              <span class="dot" aria-hidden="true">2</span>
+              <h3>캠페인 소개</h3>
+              <p>캠페인의 배경과 목적, 주요 내용을 공유합니다.</p>
+            </li>
+            <li>
+              <span class="dot" aria-hidden="true">3</span>
+              <h3>주요 프로그램</h3>
+              <p>캠페인과 연계한 핵심 프로그램을 진행합니다. 세부 구성은 확정 후 안내드립니다.</p>
+            </li>
+            <li>
+              <span class="dot" aria-hidden="true">4</span>
+              <h3>질의응답 및 의견 나눔</h3>
+              <p>궁금한 점을 묻고, 캠페인에 대한 의견을 나누는 시간입니다.</p>
+            </li>
+            <li>
+              <span class="dot" aria-hidden="true">5</span>
+              <h3>마무리 안내</h3>
+              <p>이후 일정과 참여 방법을 안내하고 행사를 마무리합니다.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 신청 안내 -->
+      <section id="apply" aria-labelledby="h-apply">
+        <div class="sec-head"><span class="no">03</span><h2 id="h-apply">신청 안내</h2></div>
+        <div class="card">
+          <dl class="rows">
+            <div>
+              <dt>신청 대상</dt>
+              <dd>사내 임직원</dd>
+            </div>
+            <div>
+              <dt>신청 기간</dt>
+              <dd>확정 후 안내 예정
+                <span class="sub">신청 시작일과 마감일이 정해지면 사내 공지와 이 페이지를 통해 알려드립니다.</span>
+              </dd>
+            </div>
+            <div>
+              <dt>신청 방법</dt>
+              <dd>확정 후 안내 예정
+                <span class="sub">신청 경로(사내 시스템·신청 양식 등)가 확정되면 바로가기와 함께 안내드립니다.</span>
+              </dd>
+            </div>
+            <div>
+              <dt>신청 확인</dt>
+              <dd>신청이 접수되면 확인 안내를 보내드릴 예정입니다.
+                <span class="sub">확정된 확인 방법과 발송 시점은 신청 안내 시 함께 알려드립니다.</span>
+              </dd>
+            </div>
+          </dl>
+          <div class="notice">
+            <strong>안내</strong> · 아직 확정되지 않은 내용은 임의로 표기하지 않았습니다.
+            일정과 신청 방법이 확정되면 이 페이지가 가장 먼저 업데이트됩니다.
+          </div>
+        </div>
+      </section>
+
+      <!-- 문의처 -->
+      <section id="contact" aria-labelledby="h-contact">
+        <div class="sec-head"><span class="no">04</span><h2 id="h-contact">문의처</h2></div>
+        <div class="card">
+          <dl class="rows">
+            <div>
+              <dt>담당 부서</dt>
+              <dd>확정 후 안내 예정</dd>
+            </div>
+            <div>
+              <dt>담당자</dt>
+              <dd>확정 후 안내 예정</dd>
+            </div>
+            <div>
+              <dt>이메일</dt>
+              <dd>확정 후 안내 예정</dd>
+            </div>
+            <div>
+              <dt>연락처</dt>
+              <dd>확정 후 안내 예정</dd>
+            </div>
+          </dl>
+          <div class="notice">
+            행사 관련 문의는 담당 부서와 연락처가 확정된 뒤 위 문의처로
+            연락해 주시기 바랍니다. 자주 묻는 내용은 확정 후 이 페이지에
+            추가하겠습니다.
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        사내 캠페인 행사 안내 · 확정된 내용은 이 페이지를 통해 순차적으로 알려드립니다.
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+        var sections = links.map(function (a) {
+          return document.querySelector(a.getAttribute('href'));
+        });
+        function onScroll() {
+          var pos = window.scrollY + 120;
+          var current = -1;
+          sections.forEach(function (sec, i) {
+            if (sec && sec.offsetTop <= pos) current = i;
+          });
+          links.forEach(function (a, i) {
+            a.classList.toggle('active', i === current);
+          });
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      })();
+    </script>
+  </body>
+</html>
